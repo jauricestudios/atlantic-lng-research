@@ -1,0 +1,20 @@
+# Python temporary files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local environments and secrets
+.venv/
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Original DOE source files
+data/raw/
+
+# Generated datasets and outputs
+data/processed/
+outputs/
