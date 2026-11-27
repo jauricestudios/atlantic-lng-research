@@ -4,6 +4,13 @@ from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
 
+from research_config import (
+    FIVE_TERMINALS,
+    BROAD_ASIA,
+    EARLY_MONTHS,
+    LATER_MONTHS,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 
 PANEL = (
@@ -14,28 +21,7 @@ PANEL = (
 OUTPUT = ROOT / "outputs" / "tables"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
-FIVE_TERMINALS = {
-    "Sabine Pass, LA",
-    "Cameron, LA",
-    "Cove Point, MD",
-    "Freeport, TX",
-    "Elba Island, GA",
-}
-
-ASIA = {
-    "Bangladesh",
-    "China",
-    "India",
-    "Indonesia",
-    "Japan",
-    "Malaysia",
-    "Pakistan",
-    "Philippines",
-    "Singapore",
-    "South Korea",
-    "Taiwan",
-    "Thailand",
-}
+ASIA = BROAD_ASIA
 
 ZERO = Decimal("0")
 HUNDRED = Decimal("100")
@@ -59,9 +45,9 @@ with PANEL.open(newline="", encoding="utf-8") as f:
         if year not in (2024, 2025, 2026):
             continue
 
-        if 1 <= month <= 2:
+        if month in EARLY_MONTHS:
             period = "pre"
-        elif 3 <= month <= 8:
+        elif month in LATER_MONTHS:
             period = "post"
         else:
             continue
